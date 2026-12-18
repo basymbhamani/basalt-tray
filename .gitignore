@@ -1,0 +1,9 @@
+# Local config, huge model weights, logs, and local Windows shortcuts
+basalt_config.json
+basalt_config.totals*.json
+*.basalt
+*.gguf
+*.log
+*.lnk
+*.zip
+.cache/

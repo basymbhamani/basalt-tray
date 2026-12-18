@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "engine": {
+    "kv": "nvfp4",
+    "max-context": 262144,
+    "drafter": "mtp",
+    "ple-io": "direct",
+    "vision": "dynamic",
+    "fit-max-tokens": true,
+    "checkpoint-pool-mib": 1024,
+    "ram-reserve-mib": 1024
+  },
+  "models": [
+    {
+      "alias": "qwen4-swift",
+      "model": "./models/Swift-Qwen4-35B-A3B-NVFP4.basalt",
+      "gpu": "0",
+      "reasoning-effort": "max"
+    },
+    {
+      "alias": "qwen4-uncensored",
+      "model": "./models/Qwen4-35B-A3B-Uncensored.basalt",
+      "gpu": "0"
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "max-loaded-models": 1
+  }
+}
