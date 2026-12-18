@@ -16,11 +16,16 @@ namespace BasaltSetup
 {
     internal static class Native
     {
+        private const ushort IMAGE_FILE_MACHINE_ARM64 = 0xAA64;
+
         [DllImport("dwmapi.dll")]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
         [DllImport("user32.dll")]
         public static extern bool SetProcessDPIAware();
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool IsWow64Process2(IntPtr hProcess, out ushort processMachine, out ushort nativeMachine);
 
         public static void ApplyDarkTitleBar(IntPtr hwnd)
         {
@@ -31,14 +36,34 @@ namespace BasaltSetup
             }
             catch { }
         }
+
+        public static bool IsWindowsArm64()
+        {
+            try
+            {
+                ushort procMachine, nativeMachine;
+                if (IsWow64Process2(Process.GetCurrentProcess().Handle, out procMachine, out nativeMachine))
+                {
+                    return nativeMachine == IMAGE_FILE_MACHINE_ARM64;
+                }
+            }
+            catch { }
+
+            string archW64 = (Environment.GetEnvironmentVariable("PROCESSOR_ARCHITEW6432") ?? "").ToUpperInvariant();
+            string arch = (Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE") ?? "").ToUpperInvariant();
+            return archW64 == "ARM64" || arch == "ARM64";
+        }
     }
 
     internal static class Program
     {
         public const string AppName = "Basalt Tray";
-        public const string AppVersion = "1.0.1";
+        public const string AppVersion = "1.0.2";
         public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\BasaltTray";
         public const string ResourceName = "BasaltSetup.payload.zip";
+
+        public static bool IsArm64 { get { return Native.IsWindowsArm64(); } }
+        public static string ArchLabel { get { return IsArm64 ? "ARM64" : "x64"; } }
 
         [STAThread]
         static void Main(string[] args)
@@ -193,7 +218,7 @@ namespace BasaltSetup
             });
             header.Controls.Add(new Label
             {
-                Text = "Silent Windows System Tray launcher & model switcher  •  v" + Program.AppVersion,
+                Text = "Silent Windows System Tray launcher & model switcher  •  " + Program.ArchLabel + "  •  v" + Program.AppVersion,
                 Font = new Font("Segoe UI", 9f),
                 ForeColor = TextSecondary,
                 AutoSize = true,

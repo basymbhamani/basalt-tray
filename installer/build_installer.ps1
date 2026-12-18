@@ -42,7 +42,7 @@ $SrcCs = Join-Path $InstallerDir "BasaltSetup.cs"
 $CscArgs = @(
     "/nologo",
     "/optimize+",
-    "/platform:x64",
+    "/platform:anycpu",
     "/target:winexe",
     "/win32icon:$Icon",
     "/r:System.dll",
