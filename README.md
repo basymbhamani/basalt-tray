@@ -13,6 +13,12 @@ A zero-dependency Windows System Tray controller for **Basalt** local LLM server
 
 ## Quick Start (Windows 10 / 11)
 
+### Option 1: Installer EXE (Recommended)
+1. Download **`BasaltTray-Setup.exe`** from the [latest release](https://github.com/basymbhamani/basalt-tray/releases/latest) and run it (no Python required).
+2. Open your install folder (`%LOCALAPPDATA%\BasaltTray` by default) and edit `basalt_config.json` with paths to your `.basalt` model files.
+3. Launch **Basalt Tray** from your Start Menu (or pin it to your Taskbar).
+
+### Option 2: From Source / Zip
 1. Install **Basalt** to `%USERPROFILE%\basalt` (or set `$env:BASALT_DIR` if installed elsewhere).
 2. Clone this repo (or extract the release zip) and copy `basalt_config.example.json` to `basalt_config.json`, updating the paths to your `.basalt` model files.
 3. *(Optional)* Create a Start Menu shortcut you can pin to your Taskbar:

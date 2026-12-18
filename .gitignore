@@ -6,4 +6,7 @@ basalt_config.totals*.json
 *.log
 *.lnk
 *.zip
+*.exe
+dist/
+_stage/
 .cache/
